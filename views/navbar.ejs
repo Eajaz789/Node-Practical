@@ -1,0 +1,35 @@
+<nav style="background-color: #333; padding: 15px; margin-bottom: 20px;">
+  <div style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center;">
+    <h2 style="color: white; margin: 0;">
+      <a href="/tasks" style="color: white; text-decoration: none;">Task Manager</a>
+    </h2>
+    
+    <div style="display: flex; gap: 20px; align-items: center;">
+      <% if (typeof user !== 'undefined' && user) { %>
+        <span style="color: #aaa; font-size: 14px;">
+          <%= user.username %> 
+          <% if (user.role === 'admin') { %>
+            <span style="background: #ff6b6b; color: white; padding: 2px 8px; border-radius: 3px; margin-left: 5px;">ADMIN</span>
+          <% } %>
+        </span>
+
+        <!-- User Links -->
+        <a href="/tasks" style="color: white; text-decoration: none; padding: 5px 10px;">My Tasks</a>
+        <a href="/tasks/new" style="color: white; text-decoration: none; padding: 5px 10px;">+ New Task</a>
+
+        <!-- Admin Links -->
+        <% if (user.role === 'admin') { %>
+          <a href="/admin/tasks" style="color: #ffeb3b; text-decoration: none; padding: 5px 10px;">👥 All Tasks</a>
+          <a href="/admin/users" style="color: #ffeb3b; text-decoration: none; padding: 5px 10px;">👤 Users</a>
+        <% } %>
+
+        <!-- Logout -->
+        <a href="/auth/logout" style="color: #ff6b6b; text-decoration: none; padding: 5px 10px;">Logout</a>
+      <% } else { %>
+        <a href="/auth/login" style="color: white; text-decoration: none;">Login</a>
+        <a href="/auth/register" style="color: white; text-decoration: none;">Register</a>
+      <% } %>
+    </div>
+  </div>
+</nav>
+

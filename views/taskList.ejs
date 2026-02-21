@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Tasks</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      padding: 20px;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    h1 { color: #333; }
+    .btn-create {
+      background-color: #28a745;
+      color: white;
+      padding: 10px 20px;
+      text-decoration: none;
+      border-radius: 4px;
+      display: inline-block;
+      margin-bottom: 20px;
+    }
+    .btn-create:hover { background-color: #218838; }
+    .tasks-list {
+      list-style: none;
+      padding: 0;
+    }
+    .no-tasks {
+      text-align: center;
+      padding: 40px;
+      color: #666;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <%- include('navbar.ejs', { user: user }) %>
+  
+  <div class="container">
+    <h1>My Tasks</h1>
+    
+    <a href="/tasks/new" class="btn-create">+ New Task</a>
+    
+    <% if (tasks && tasks.length > 0) { %>
+      <ul class="tasks-list">
+        <% tasks.forEach(task => { %>
+          <%- include('taskItem.ejs', { task: task }) %>
+        <% }); %>
+      </ul>
+    <% } else { %>
+      <div class="no-tasks">
+        No tasks yet. <a href="/tasks/new">Create your first task</a>
+      </div>
+    <% } %>
+  </div>
+</body>
+</html>
